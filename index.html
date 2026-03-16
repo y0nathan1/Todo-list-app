@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List • Portfolio Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-label="Todo app">
+    <header class="app__header">
+      <div class="logo">
+        <div class="logo__badge" aria-hidden="true">✔</div>
+        <div>
+          <h1 class="logo__title">Todo</h1>
+          <p class="logo__subtitle">Stay focused. Ship fast.</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle__label">Dark</span>
+      </button>
+    </header>
+
+    <section class="panel" aria-label="Add a todo">
+      <form id="todoForm" class="todo-form" autocomplete="off">
+        <label class="visually-hidden" for="todoInput">Add a new task</label>
+        <input id="todoInput" class="todo-form__input" type="text" placeholder="Add a new task…" maxlength="120" required />
+        <button type="submit" class="todo-form__submit">Add</button>
+      </form>
+
+      <div class="controls">
+        <div class="filter" role="group" aria-label="Filter tasks">
+          <button class="filter__btn filter__btn--active" data-filter="all">All</button>
+          <button class="filter__btn" data-filter="active">Active</button>
+          <button class="filter__btn" data-filter="completed">Completed</button>
+        </div>
+        <button class="clear" id="clearCompleted" type="button">Clear completed</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Todo list">
+      <ul id="todoList" class="todo-list" role="list" aria-label="Tasks"></ul>
+      <p class="empty-state" id="emptyState">No tasks yet. Add your first todo above!</p>
+    </section>
+
+    <footer class="footer">
+      <p>Built with ❤️ using HTML, CSS & JavaScript · Saved to <span class="monospace">localStorage</span></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
